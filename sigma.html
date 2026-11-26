@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter</title>
+    <link rel="icon" type="image/x-icon" href="favicon 2.jpg">
+    
+    
+    <style>
+        img {
+            width: 400px;
+            border-radius: 30px;
+            float: right;
+            margin-right: 10px;
+        }
+        body {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            background-color: linen;
+            margin-left: 40px;
+        }
+
+        h1 {
+            text-align: left;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 50px;
+            
+            margin: 0px;
+            color: DarkCyan;
+        }
+
+        h2 {
+            color: maroon;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        .result {
+            font-weight: bold;
+            color: DarkCyan;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="logo1.jpg" alt="Unit Converter Logo" />
+    <h1>Unit Converter</h1>
+    <p>Enter a value below to convert between units.</p>
+    <hr>
+
+    
+    <h2>Length</h2>
+    <form>
+        <label for="kmSelect">Input in:</label>
+        <select id="kmSelect">
+            <optgroup label="Metric Units">
+            <option value="kilometers">Kilometers</option>
+            <option value="meters">Meters</option>
+            <option value="centimeters">Centimeters</option>
+            <option value="milimeters">Milimeters</option>
+            </optgroup>
+            <optgroup label="Imperial Units">
+            <option value="inches">Inches</option>
+            <option value="feet">Feet</option>
+            <option value="yard">Yard</option>
+            <option value="miles">Miles</option>
+            </optgroup>
+        </select>
+
+        <input type="number" id="kmInput" placeholder="Enter here"><br><br>
+        <label for="kmSelectResult">Result in:</label>
+                <select id="kmSelectResult">
+            <optgroup label="Metric Units">
+            <option value="kilometers">Kilometers</option>
+            <option value="meters">Meters</option>
+            <option value="centimeters">Centimeters</option>
+            <option value="milimeters">Milimeters</option>
+            </optgroup>
+            <optgroup label="Imperial Units">
+            <option value="inches">Inches</option>
+            <option value="feet">Feet</option>
+            <option value="yard">Yard</option>
+            <option value="miles">Miles</option>
+            </optgroup>
+            
+
+            
+        </select>
+        <button type="button" id="kmButton">Convert</button>
+    </form><br><br>
+    <p class="result" id="lengthResult"></p>
+
+    <hr>
+
+    
+    <h2>Weight</h2>
+    <form>
+        <label for="kgSelect">Input in:</label>
+        <select id = "kgSelect">
+            <optgroup label ="Metric">
+                <option value="miligrams">Miligrams</option>
+                
+                <option value="grams">Grams</option>
+                <option value="kilograms">Kilograms</option>
+                <option value="Tons">Tons</option>
+                
+            </optgroup>
+            <optgroup label = "Imperial">
+                <option value = "ounces">Ounces</option>
+                <option value = "pounds">Pounds</option>
+                <option value = "TonsUS">Tons</option>
+
+            </optgroup>
+        </select>
+        <input type="number" id="kgInput" placeholder="Enter here"><br><br>
+        <label for="kgSelectResult">Result in:</label>
+        <select id = "kgSelectResult">
+            <optgroup label ="Metric">
+                <option value="miligrams">Miligrams</option>
+                
+                <option value="grams">Grams</option>
+                <option value="kilograms">Kilograms</option>
+                <option value="Tons">Tons</option>
+                
+            </optgroup>
+            <optgroup label = "Imperial">
+                <option value = "ounces">Ounces</option>
+                <option value = "pounds">Pounds</option>
+                <option value = "TonsUS">Tons</option>
+
+            </optgroup>
+        </select>
+        <button type="button" id="wButton">Convert</button> <!--w button w speed <3-->
+    </form>
+    <p class="result" id="weightResult"></p>
+
+    <hr>
+
+    
+    <h2>Temperature </h2>
+    <form>
+        <label for="cInput">Input in:</label>
+        <select id="cSelect">
+            <optgroup label="Metric">
+                <option value="celsius">Celsius</option>
+                <option value="kelvin">Kelvin</option>
+            </optgroup>
+            <optgroup label="Imperial">
+                <option value="fahrenheit">Fahrenheit</option>
+                <option value="rankine">Rankine</option>
+            </optgroup>
+        </select>
+
+        <input type="number" id="cInput" placeholder="Enter here"><br><br>
+        <label for="cSelectResult">Result in:</label>
+         <select id="cSelectResult">
+            <optgroup label="Metric">
+                <option value="celsius">Celsius</option>
+                <option value="kelvin">Kelvin</option>
+            </optgroup>
+            <optgroup label="Imperial">
+                <option value="fahrenheit">Fahrenheit</option>
+                <option value="rankine">Rankine</option>
+            </optgroup>
+        </select>
+        <button type="button" id="cButton">Convert</button>
+    </form><br>
+    <p class="result" id="tempResult"></p>
+
+    
+    <script>
+        //sorry for tagging everything
+        // function convertLength() {
+        //     let km = document.getElementById("kmInput").value;
+        //     let miles = km * 0.621371;
+        //     document.getElementById("lengthResult").innerHTML = "Result: " + miles.toFixed(2) + " miles";
+        // }
+
+        // function convertWeight() {
+        //     let kg = document.getElementById("kgInput").value;
+        //     let lbs = kg * 2.20462;
+        //     document.getElementById("weightResult").innerHTML = "Result: " + lbs.toFixed(2) + " lbs";
+        // }
+
+        // function convertTemp() {
+        //     let c = document.getElementById("cInput").value;
+        //     let f = (c * 9/5) + 32;
+        //     document.getElementById("tempResult").innerHTML = "Result: " + f.toFixed(2) + " °F";
+        // }
+        function div1000(i){
+            return i/1000;
+        }
+        function kmtomi(i){
+            return i*0.621371;
+        }
+        function mitokm(i){
+            return i/0.621371;
+        }
+        function intom(i){
+            return i/39.37;
+        }
+        function mtoin(i){
+            return i*39.37;
+        }
+        function mtoyard(i){
+            return i*1.094;
+        }
+        function yardtom(i){
+            return i/1.094;
+        }
+        function fttom(i){
+            return i/3.28084;
+        }
+        function mtoft(i){
+            return i*3.28084;
+        }
+        function mul1000(i){
+            return i*1000;
+        }
+        document.getElementById("kmButton").onclick=function(){
+            let Sinput = document.getElementById("kmSelect").value;
+            let Soutput = document.getElementById("kmSelectResult").value;
+            let inval = document.getElementById("kmInput").value
+            let outval = 0;
+            inval = Number(inval);
+            switch(Sinput){
+                case "kilometers":
+                    switch(Soutput){
+                        case "kilometers":
+                            outval = inval;
+                            break;
+                        case "meters":
+                            outval = mul1000(inval);
+                            break;
+                        case "centimeters":
+                            outval = mul1000(inval) * 100;
+                            break;
+                        case "milimeters":
+                            outval = mul1000(mul1000(inval));
+                            break;
+                        case "inches":
+                            outval = mtoin(mul1000(inval));
+                            break;
+                        case "feet":
+                            outval = mtoft(mul1000(inval));
+                            break;
+                        case "yard":
+                            outval = mtoyard(mul1000(inval));
+                            break;
+                        case "miles":
+                            outval = kmtomi(inval);
+                            break;
+                }
+                break;
+                case "meters":
+                    switch(Soutput){
+                        case "kilometers":
+                            outval= div1000(inval);
+                            break;
+                        case "meters":
+                            outval= (inval);
+                            break;
+                        case "centimeters":
+                            outval= 100*(inval);
+                            break;
+                        case "milimeters":
+                            outval= mul1000(inval);
+                            break;
+                        case "inches":
+                            outval= mtoin(inval);
+                            break;
+                        case "feet":
+                            outval= mtoft(inval);
+                            break;
+                        case "yard":
+                            outval= mtoyard(inval);
+                            break;
+                        case "miles":
+                            outval= kmtomi(div1000(inval));
+                            break;
+                    }
+                break;
+                case "centimeters":
+                    switch(Soutput){
+                        case "kilometers":
+                            outval= div1000(inval)/100;
+                            break;
+                        case "meters":
+                            outval= (inval)/100;
+                            break;
+                        case "centimeters":
+                            outval= (inval);
+                            break;
+                        case "milimeters":
+                            outval= 10*(inval);
+                            break;
+                        case "inches":
+                            outval= mtoin(inval/100);
+                            break;
+                        case "feet":
+                            outval= mtoft(inval/100);
+                            break;
+                        case "yard":
+                            outval= mtoyard(inval/100);
+                            break;
+                        case "miles":
+                            outval= kmtomi(div1000(inval/100));
+                            break;
+                    }
+                    break;
+                    case "milimeters":
+                    switch(Soutput){
+                        case "kilometers":
+                            outval= div1000(div1000(inval));
+                            break;
+                        case "meters":
+                            outval= div1000(inval);
+                            break;
+                        case "centimeters":
+                            outval= (inval)/10;
+                            break;
+                        case "milimeters":
+                            outval= (inval);
+                            break;
+                        case "inches":
+                            outval= mtoin(div1000(inval));
+                            break;
+                        case "feet":
+                            outval= mtoft(div1000(inval));
+                            break;
+                        case "yard":
+                            outval= mtoyard(div1000(inval));
+                            break;
+                        case "miles":
+                            outval= kmtomi(div1000(div1000(inval)));
+                            break;
+                    }
+                    break;
+                    case "inches":
+                    switch(Soutput){
+                        case "kilometers":
+                            outval= div1000(intom(inval));
+                            break;
+                        case "meters":
+                            outval= intom(inval);
+                            break;
+                        case "centimeters":
+                            outval= intom(inval)*100;
+                            break;
+                        case "milimeters":
+                            outval= 1000*intom(inval);
+                            break;
+                        case "inches":
+                            outval= (inval);
+                            break;
+                        case "feet":
+                            outval= mtoft(intom((inval)));
+                            break;
+                        case "yard":
+                            outval= mtoyard(intom(inval));
+                            break;
+                        case "miles":
+                            outval= kmtomi(intom(inval)/1000);
+                            break;
+                    }
+                    break;
+                    case "feet":
+                    switch(Soutput){
+                        case "kilometers":
+                            outval= fttom(inval)/1000;
+                            break;
+                        case "meters":
+                            outval= fttom(inval);
+                            break;
+                        case "centimeters":
+                            outval= fttom(inval)*100;
+                            break;
+                        case "milimeters":
+                            outval= fttom((inval))*1000;
+                            break;
+                        case "inches":
+                            outval= mtoin(fttom(inval));
+                            break;
+                        case "feet":
+                            outval= (inval);
+                            break;
+                        case "yard":
+                            outval= mtoyard(fttom(inval));
+                            break;
+                        case "miles":
+                            outval= kmtomi(fttom(inval)/1000);
+                            break;
+                    }
+                    break;
+                    case "yard":
+                    switch(Soutput){
+                        case "kilometers":
+                            outval= yardtom((inval))/1000;
+                            break;
+                        case "meters":
+                            outval= yardtom(inval);
+                            break;
+                        case "centimeters":
+                            outval= yardtom(inval)*100;
+                            break;
+                        case "milimeters":
+                            outval= yardtom((inval))*1000;
+                            break;
+                        case "inches":
+                            outval= mtoin(yardtom(inval));
+                            break;
+                        case "feet":
+                            outval= mtoft(yardtom(inval));
+                            break;
+                        case "yard":
+                            outval= (inval);
+                            break;
+                        case "miles":
+                            outval= kmtomi(yardtom(inval)/1000);
+                            break;
+                    }
+                    break;
+                    case "miles":
+                    switch(Soutput){
+                        case "kilometers":
+                            outval= mitokm(inval);
+                            break;
+                        case "meters":
+                            outval= mitokm(mul1000(inval));
+                            break;
+                        case "centimeters":
+                            outval= mitokm(mul1000(inval)*100);
+                            break;
+                        case "milimeters":
+                            outval= mitokm(mul1000(mul1000(inval)));
+                            break;
+                        case "inches":
+                            outval= mtoin(mitokm(inval)*1000);
+                            break;
+                        case "feet":
+                            outval= mtoft(mitokm(inval)*1000);
+                            break;
+                        case "yard":
+                            outval= mtoyard(mitokm(inval)*1000);
+                            break;
+                        case "miles":
+                            outval=(inval);
+                            break;
+                    }
+                    break;
+                
+            }
+            if(outval==undefined){
+                    outval = 0;
+                }
+            
+            if(Soutput=="yard"){
+                Soutput="yards";
+            }
+            document.getElementById("lengthResult").textContent=`Result is ${outval} ${Soutput}`;
+        }
+        function kgtolb(i){
+            return i*2.2;
+        }
+        function lbtokg(i){
+            return i/2.2;
+        }
+        function kgtooz(i){
+            return i*35.274;
+        }
+        function oztokg(i){
+            return i/35.274;
+        }
+        function uttokg(i){
+            return i*907.185;
+        }
+        function kgtout(i){
+            return i/907.185;
+        }
+        
+        let winval;
+        let woutval;
+        document.getElementById("wButton").onclick=function(){
+            let Winput = document.getElementById("kgSelect").value;
+            let Woutput = document.getElementById("kgSelectResult").value;
+            winval = document.getElementById("kgInput").value;
+            winval = Number(winval);
+            switch(Winput){
+                case "kilograms":
+                    switch(Woutput){
+                        case "kilograms":
+                            woutval = (winval);
+                            break;
+                        case "grams":
+                            woutval = mul1000(winval);
+                            break;
+                        case "miligrams":
+                            woutval = mul1000(mul1000(winval));
+                            break;
+                        case "Tons":
+                            woutval = div1000(winval);
+                            break;
+                        case "ounces":
+                            woutval = kgtooz(winval);
+                            break; 
+                        case "pounds":
+                            woutval = kgtolb(winval);
+                            break;
+                        case "TonsUS":
+                            woutval = kgtout(winval);
+                            break; 
+                    }
+                    break;
+                    case "grams":
+                    switch(Woutput){
+                        case "kilograms":
+                            woutval = div1000(winval);
+                            break;
+                        case "grams":
+                            woutval = (winval);
+                            break;
+                        case "miligrams":
+                            woutval = mul1000((winval));
+                            break;
+                        case "Tons":
+                            woutval = div1000(div1000(winval));
+                            break;
+                        case "ounces":
+                            woutval = kgtooz(winval/1000);
+                            break; 
+                        case "pounds":
+                            woutval = kgtolb(winval/1000);
+                            break;
+                        case "TonsUS":
+                            woutval = kgtout(winval/1000);
+                            break; 
+                    }
+                    break;
+                    case "miligrams":
+                    switch(Woutput){
+                        case "kilograms":
+                            woutval = div1000(div1000(winval));
+                            break;
+                        case "grams":
+                            woutval = div1000(winval);
+                            break;
+                        case "miligrams":
+                            woutval = ((winval));
+                            break;
+                        case "Tons":
+                            woutval = div1000(div1000(div1000(winval)));
+                            break;
+                        case "ounces":
+                            woutval = kgtooz(div1000(div1000(winval)));
+                            break; 
+                        case "pounds":
+                            woutval = kgtolb(div1000(div1000(winval)));
+                            break;
+                        case "TonsUS":
+                            woutval = kgtout(div1000(div1000(winval)));
+                            break; 
+                    }
+                    break;
+                    case "Tons":
+                    switch(Woutput){
+                        case "kilograms":
+                            woutval = mul1000(winval);
+                            break;
+                        case "grams":
+                            woutval = mul1000(mul1000(winval));
+                            break;
+                        case "miligrams":
+                            woutval = mul1000(mul1000(mul1000(winval)));
+                            break;
+                        case "Tons":
+                            woutval =(winval);
+                            break;
+                        case "ounces":
+                            woutval = kgtooz(mul1000(winval));
+                            break; 
+                        case "pounds":
+                            woutval = kgtolb(mul1000(winval));
+                            break;
+                        case "TonsUS":
+                            woutval = kgtout(mul1000(winval));
+                            break; 
+                    }
+                    break;
+                    case "ounces":
+                    switch(Woutput){
+                        case "kilograms":
+                            woutval = oztokg(winval);
+                            break;
+                        case "grams":
+                            woutval = mul1000(oztokg(winval));
+                            break;
+                        case "miligrams":
+                            woutval = mul1000(mul1000(oztokg(winval)));
+                            break;
+                        case "Tons":
+                            woutval =div1000( oztokg(winval));
+                            break;
+                        case "ounces":
+                            woutval = (winval);
+                            break; 
+                        case "pounds":
+                            woutval = kgtolb(oztokg(winval));
+                            break;
+                        case "TonsUS":
+                            woutval = kgtout(oztokg(winval));
+                            break; 
+                    }
+                    break;
+                    case "pounds":
+                    switch(Woutput){
+                        case "kilograms":
+                            woutval = lbtokg(winval);
+                            break;
+                        case "grams":
+                            woutval = mul1000(lbtokg(winval));
+                            break;
+                        case "miligrams":
+                            woutval = mul1000(mul1000(lbtokg(winval)));
+                            break;
+                        case "Tons":
+                            woutval =div1000( lbtokg(winval));
+                            break;
+                        case "ounces":
+                            woutval = kgtooz(lbtokg(winval));
+                            break; 
+                        case "pounds":
+                            woutval = (winval);
+                            break;
+                        case "TonsUS":
+                            woutval = kgtout(lbtokg(winval));
+                            break;
+                    }
+                    break;
+                    case "TonsUS":
+                    switch(Woutput){
+                        case "kilograms":
+                            woutval = uttokg(winval);
+                            break;
+                        case "grams":
+                            woutval = mul1000(uttokg(winval));
+                            break;
+                        case "miligrams":
+                            woutval = mul1000(mul1000(uttokg(winval)));
+                            break;
+                        case "Tons":
+                            woutval =div1000( uttokg(winval));
+                            break;
+                        case "ounces":
+                            woutval = kgtooz(uttokg(winval));
+                            break; 
+                        case "pounds":
+                            woutval = kgtolb(uttokg(winval));
+                            break;
+                        case "TonsUS":
+                            woutval = (winval);
+                            break;
+                    }
+                    break;
+                
+            }
+            if(woutval==undefined){
+                    woutval = 0;
+                }
+            
+            if(Woutput=="TonsUS"){
+                Woutput="US Tons";
+            }
+            document.getElementById("weightResult").textContent=`Result is ${woutval} ${Woutput}`
+
+        }
+            function ctok(i){
+                return i+273.15;
+            }
+            function ktoc(i){
+                return i-273.15;
+            }
+            function ctof(i){
+                return 1.8*i + 32;
+            }
+            function ftoc(i){
+                return (i-32) * 5 / 9;
+            }
+            document.getElementById("cButton").onclick=function(){
+                let tInput = document.getElementById("cSelect").value;
+                let tOutput = document.getElementById("cSelectResult").value;
+                let tinval = document.getElementById("cInput").value;
+                let toutval;
+                let symbol;
+                tinval = Number(tinval);
+                Number(tinval);
+                switch(tInput){
+                    case "celsius":
+                        switch(tOutput){
+                            case "celsius":
+                                toutval = (tinval);
+                                break;
+                            case "kelvin":
+                                toutval = ctok(tinval);
+                                break;
+                            case "fahrenheit":
+                                toutval = ctof(tinval);
+                                break;
+                            case "rankine":
+                                toutval = ctok(Number(tinval))*1.8;
+                        }
+                        break;
+                    case "kelvin":
+                        switch(tOutput){
+                            case "celsius":
+                                toutval = ktoc(tinval);
+                                break;
+                            case "kelvin":
+                                toutval = (tinval);
+                                break;
+                            case "fahrenheit":
+                                toutval = ctof(ktoc(tinval));
+                                break;
+                            case "rankine":
+                                toutval = 1.8*(tinval);
+                        }
+                        break;
+                    case "fahrenheit":
+                        switch(tOutput){
+                            case "celsius":
+                                toutval = ftoc(tinval);
+                                break;
+                            case "kelvin":
+                                toutval = ctok(ftoc(tinval));
+                                break;
+                            case "fahrenheit":
+                                toutval = (tinval);
+                                break;
+                            case "rankine":
+                                toutval = Number(tinval) + 459.67;
+                        }
+                        break;
+                    case "rankine":
+                        switch(tOutput){
+                            case "celsius":
+                                toutval = (tinval-491.67)*5/9;
+                                break;
+                            case "kelvin":
+                                toutval = tinval*5/9;
+                                break;
+                            case "fahrenheit":
+                                toutval = Number(tinval)-459.67;
+                                break;
+                            case "rankine":
+                                toutval = (tinval);
+                        }
+                        break;
+                }
+                switch(tOutput){
+                    case "celsius":
+                        symbol = "°C";
+                        break;
+                    case "kelvin":
+                        symbol = "K";
+                        break;
+                    case "fahrenheit":
+                        symbol = "°F";
+                        break;
+                    case "rankine":
+                        symbol = "°R";
+                        break;
+                }
+                if(toutval==undefined){
+                    toutval = 0;
+                }
+                
+                document.getElementById("tempResult").textContent= `Result is ${toutval} ${symbol}`;
+            }
+        
+    </script>
+
+</body>
+</html>
